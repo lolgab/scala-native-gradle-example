@@ -1,0 +1,29 @@
+buildscript {
+  repositories {
+    mavenCentral()
+  }
+  dependencies {
+    // Workaround for a bug in plugin 2.3.1: its Scala Native link task references
+    // org.scalajs.linker.interface.LinkingException, which is not on the plugin
+    // classpath when building for Scala Native (NoClassDefFoundError at link time).
+    classpath 'org.scala-js:scalajs-linker-interface_2.13:1.23.0'
+  }
+}
+
+plugins {
+  id 'org.podval.tools.scala' version '2.3.1'
+}
+
+repositories {
+  mavenCentral()
+}
+
+scala.scalaVersion = scalaVersion
+
+dependencies {
+  testImplementation scalaBackend.testFramework(org.podval.tools.test.framework.MUnit)
+}
+
+link {
+  mainClass = 'example.Main'
+}

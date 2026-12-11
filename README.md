@@ -21,12 +21,3 @@ Uses the community plugin [`org.podval.tools.scala`](https://github.com/dubinsky
 The backend is selected in `gradle.properties` (`org.podval.tools.backend=native`);
 it cannot be set from `build.gradle`.
 
-## Known issue
-
-Plugin 2.3.1 fails to link Scala Native binaries with
-`NoClassDefFoundError: org/scalajs/linker/interface/LinkingException`, because the Scala Native
-link code references a Scala.js class
-([dubinsky/scalajs-gradle#138](https://github.com/dubinsky/scalajs-gradle/issues/138),
-fix in [#137](https://github.com/dubinsky/scalajs-gradle/pull/137)).
-`build.gradle` works around it by adding `org.scala-js:scalajs-linker-interface_2.13` to the
-buildscript classpath. Remove that block once a fixed plugin version is released.

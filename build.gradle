@@ -1,18 +1,5 @@
-buildscript {
-  repositories {
-    mavenCentral()
-  }
-  dependencies {
-    // Workaround for a bug in plugin 2.3.1: its Scala Native link task references
-    // org.scalajs.linker.interface.LinkingException, which is not on the plugin
-    // classpath when building for Scala Native (NoClassDefFoundError at link time).
-    // https://github.com/dubinsky/scalajs-gradle/issues/138
-    classpath 'org.scala-js:scalajs-linker-interface_2.13:1.23.0'
-  }
-}
-
 plugins {
-  id 'org.podval.tools.scala' version '2.3.1'
+  id 'org.podval.tools.scala' version '2.4.0'
 }
 
 repositories {
